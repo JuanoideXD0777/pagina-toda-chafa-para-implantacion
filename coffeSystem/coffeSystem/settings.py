@@ -56,7 +56,7 @@ ROOT_URLCONF = 'coffeSystem.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -119,4 +119,10 @@ USE_TZ = True
 STATIC_ROOT = BASE_DIR / 'arch'
 STATIC_URL = 'static/'
 #STATICFILES_DIRS = [BASE_DIR / 'static']
+SESSION_EXPIRE_AT_BROWSER_CLOSE = True
+LOGIN_URL = 'inicio'
+
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 

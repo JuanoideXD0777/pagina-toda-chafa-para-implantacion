@@ -50,6 +50,11 @@ Fecha: 25/05/2026
 <img src="C:/Users/jadey/Pictures/brand_c.png" alt="C:/Users/jadey/Pictures" width="129" height="41" style="position:right;";>
 </div>
 
+<form action="{% url 'logout_rq' %}" method="post">
+  {% csrf_token %}
+  <button type="submit">cerra sesion</button>
+</form>
+
 </body>
 </html>
 

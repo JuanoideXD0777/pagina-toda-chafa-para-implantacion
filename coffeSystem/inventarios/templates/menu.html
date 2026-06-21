@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" type="image/x-icon" href="{% static 'perrito.ico' %}">
+<title>Dashboard Art&coffe</title>
+
+<script src="{% static 'js/menu.js' %}"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    display:flex;
+    background:#f4f6f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+    width:240px;
+    height:100vh;
+    background:#2c3e50;
+    color:white;
+    padding:20px;
+    position:fixed;
+}
+
+.sidebar h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.sidebar ul{
+    list-style:none;
+}
+
+.sidebar li{
+    padding:15px;
+    margin-bottom:10px;
+    cursor:pointer;
+    border-radius:8px;
+}
+
+.sidebar li:hover{
+    background:#34495e;
+}
+
+/* MAIN */
+.main{
+    margin-left:240px;
+    padding:20px;
+    width:calc(100% - 240px);
+}
+
+/* CARDS */
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:15px;
+}
+
+.card{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+.number{
+    font-size:26px;
+    font-weight:bold;
+    margin-top:8px;
+}
+
+.green{border-left:5px solid #2ecc71;}
+.blue{border-left:5px solid #3498db;}
+.orange{border-left:5px solid #f39c12;}
+.red{border-left:5px solid #e74c3c;}
+
+/* GRID */
+.dashboard-grid{
+    display:grid;
+    grid-template-columns:2fr 1fr;
+    gap:20px;
+    margin-top:20px;
+}
+
+.panel{
+    background:white;
+    padding:18px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,.1);
+}
+
+/* TABLAS */
+table{
+    width:100%;
+    border-collapse:collapse;
+}
+
+th{
+    background:#8B4513;
+    color:white;
+    padding:10px;
+}
+
+td{
+    padding:10px;
+    border-bottom:1px solid #ddd;
+}
+
+/* ALERTAS */
+.alerta{
+    background:#fff4e5;
+    border-left:5px solid orange;
+    padding:12px;
+    margin-top:8px;
+    border-radius:8px;
+}
+
+/* PRODUCTOS */
+.productos-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+    gap:20px;
+    margin-top:15px;
+}
+
+.producto-card{
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 3px 10px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.producto-card:hover{
+    transform:translateY(-4px);
+}
+
+.producto-card img{
+    width:100%;
+    height:160px;
+    object-fit:cover;
+}
+
+.producto-card h3{
+    padding:10px 12px;
+}
+
+.producto-card p{
+    padding:0 12px;
+    margin:5px 0;
+}
+
+.destacado{
+    display:inline-block;
+    margin:10px 12px;
+    background:#ffd700;
+    padding:5px 10px;
+    border-radius:20px;
+    font-size:13px;
+}
+
+.acciones{
+    display:flex;
+    gap:10px;
+    padding:12px;
+}
+
+.editar{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:8px;
+    flex:1;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+.eliminar{
+    background:#e74c3c;
+    color:white;
+    border:none;
+    padding:8px;
+    flex:1;
+    border-radius:6px;
+    cursor:pointer;
+}
+
+/* BOTONES */
+button{
+    background:#8B4513;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:pointer;
+}
+
+/* SECCIONES */
+.seccion{
+    display:none;
+}
+
+.seccion.active{
+    display:block;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>☕ Art&coffe</h2>
+    <ul>
+        <li onclick="mostrar('inicio')">🏠 Inicio</li>
+        <li onclick="mostrar('productos')">☕ Productos</li>
+        <li onclick="mostrar('pedidos')">📦 Pedidos</li>
+        <li onclick="mostrar('clientes')">👥 Clientes</li>
+        <li onclick="mostrar('reportes')">📊 Reportes</li>
+        <form action="{% url 'logout_rq' %}" method="post">
+        {% csrf_token %}
+        <button type="submit">cerra sesion</button>
+        </form>
+    </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- INICIO -->
+<div id="inicio" class="seccion active">
+
+    <h1>Dashboard Cafetería</h1>
+    <p id="fecha"></p>
+
+    <div class="cards">
+
+        <div class="card green">
+            💰 Ventas
+            <div class="number">$1,250</div>
+        </div>
+
+        <div class="card blue">
+            📦 Pedidos
+            <div class="number">87</div>
+        </div>
+
+        <div class="card orange">
+            👥 Clientes
+            <div class="number">63</div>
+        </div>
+
+        <div class="card red">
+            ☕ Productos
+            <div class="number">214</div>
+        </div>
+
+    </div>
+
+    <div class="dashboard-grid">
+
+        <div class="panel">
+            <h3>📈 Ventas Semanales</h3>
+            <canvas id="chart"></canvas>
+        </div>
+
+        <div class="panel">
+            <h3>🏆 Top Productos</h3>
+            <p>☕ Cappuccino - 45</p>
+            <p>🥐 Croissant - 38</p>
+            <p>🍰 Cheesecake - 30</p>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>⚠️ Alertas</h3>
+        <div class="alerta">🥛 Leche baja</div>
+        <div class="alerta">☕ Café en 25%</div>
+    </div>
+
+</div>
+
+<!-- PRODUCTOS -->
+<div id="productos" class="seccion">
+
+    <h2>☕ Productos</h2>
+
+    <button onclick="agregarProducto()">➕ Agregar Producto</button>
+
+    <div class="productos-grid">
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c">
+            <h3>Cappuccino</h3>
+            <p>Categoría: Café</p>
+            <p>Precio: $4.50</p>
+            <p>Stock: 35</p>
+            <span class="destacado">⭐ Destacado</span>
+            <div class="acciones">
+                <button class="editar">Editar</button>
+                <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
+            <h3>Frappé</h3>
+            <p>Categoría: Bebida fría</p>
+            <p>Precio: $5.50</p>
+            <p>Stock: 18</p>
+            <span class="destacado">⭐ Popular</span>
+            <div class="acciones">
+                <button class="editar">Editar</button>
+                <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
+            </div>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
+            <h3>Espresso</h3>
+            <p>Categoría: Café</p>
+            <p>Precio: $3.00</p>
+            <p>Stock: 50</p>
+            <span class="destacado">⚡ Rápido</span>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13">
+            <h3>Latte</h3>
+            <p>Categoría: Café</p>
+            <p>Precio: $4.80</p>
+            <p>Stock: 28</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d">
+            <h3>Cheesecake</h3>
+            <p>Categoría: Postre</p>
+            <p>Precio: $5.00</p>
+            <p>Stock: 12</p>
+        </div>
+
+        <div class="producto-card">
+            <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625">
+            <h3>Croissant</h3>
+            <p>Categoría: Panadería</p>
+            <p>Precio: $2.50</p>
+            <p>Stock: 40</p>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- PEDIDOS -->
+<div id="pedidos" class="seccion">
+    <h2>📦 Pedidos Recientes</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Cliente</th>
+                <th>Producto</th>
+                <th>Total</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>#001</td><td>Juan Pérez</td><td>Cappuccino</td><td>$4.50</td><td>🟡 En proceso</td></tr>
+            <tr><td>#002</td><td>María López</td><td>Latte + Croissant</td><td>$7.30</td><td>🟢 Entregado</td></tr>
+            <tr><td>#003</td><td>Carlos Ramírez</td><td>Frappé</td><td>$5.50</td><td>🔵 Preparando</td></tr>
+            <tr><td>#004</td><td>Lucía Torres</td><td>Espresso</td><td>$3.00</td><td>🟢 Entregado</td></tr>
+            <tr><td>#005</td><td>Andrés Gómez</td><td>Cheesecake</td><td>$5.00</td><td>🟡 En proceso</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- CLIENTES -->
+<div id="clientes" class="seccion">
+    <h2>👥 Clientes</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Visitas</th>
+                <th>Último Pedido</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr><td>Juan Pérez</td><td>12</td><td>Hoy</td><td>⭐ VIP</td></tr>
+            <tr><td>María López</td><td>8</td><td>Ayer</td><td>Activo</td></tr>
+            <tr><td>Carlos Ramírez</td><td>5</td><td>Hace 3 días</td><td>Activo</td></tr>
+            <tr><td>Lucía Torres</td><td>15</td><td>Hoy</td><td>⭐ VIP</td></tr>
+            <tr><td>Andrés Gómez</td><td>3</td><td>Hace 1 semana</td><td>Nuevo</td></tr>
+            <tr><td>Sofía Martínez</td><td>10</td><td>Hoy</td><td>⭐ VIP</td></tr>
+        </tbody>
+    </table>
+</div>
+
+<!-- REPORTES -->
+<div id="reportes" class="seccion">
+    <h2>📊 Reportes</h2>
+    <canvas id="chart2"></canvas>
+</div>
+
+</div>
+
+<script>
+
+// CAMBIO DE SECCIÓN
+function mostrar(id){
+    document.querySelectorAll('.seccion').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// FECHA
+document.getElementById("fecha").innerText =
+new Date().toLocaleDateString();
+
+// CHART 1
+new Chart(document.getElementById("chart"),{
+    type:'line',
+    data:{
+        labels:['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'],
+        datasets:[{
+            label:'Ventas',
+            data:[300,400,500,600,700,900,1200],
+            borderColor:'#8B4513',
+            fill:true
+        }]
+    }
+});
+
+// CHART 2
+new Chart(document.getElementById("chart2"), {
+    type: 'bar',
+    data: {
+        labels: ['Ene','Feb','Mar','Abr','May','Jun'],
+        datasets: [{
+            label: 'Ingresos',
+            data: [1200, 1500, 1800, 2000, 2200, 2500],
+            backgroundColor: '#8B4513'
+        }]
+    }
+});
+
+// AGREGAR PRODUCTO
+function agregarProducto(){
+
+    let nombre = prompt("Nombre:");
+    let categoria = prompt("Categoría:");
+    let precio = prompt("Precio:");
+    let stock = prompt("Stock:");
+
+    if(!nombre || !categoria || !precio || !stock) return;
+
+    const card = document.createElement("div");
+    card.className="producto-card";
+
+    card.innerHTML=`
+        <img src="https://via.placeholder.com/300x160">
+        <h3>${nombre}</h3>
+        <p>Categoría: ${categoria}</p>
+        <p>Precio: $${precio}</p>
+        <p>Stock: ${stock}</p>
+        <span class="destacado">⭐ Nuevo</span>
+        <div class="acciones">
+            <button class="editar">Editar</button>
+            <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
+        </div>
+    `;
+
+    document.querySelector(".productos-grid").appendChild(card);
+}
+
+</script>
+
+</body>
+</html>
