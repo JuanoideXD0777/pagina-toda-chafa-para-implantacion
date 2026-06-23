@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="shortcut icon" type="image/x-icon" href="{% static 'uveh.ico' %}">
+<title>login</title>
+<style>
+body {
+  background-color: powderblue;
+}
+
+.container {
+  display: grid;
+  grid-template-columns:  repeat(3, 1fr);
+  padding: 20px;
+  gap: 300px;  
+}
+
+form {
+  place-self: left; 
+  background-color: #f1f1f1;
+  color: #000;
+  padding: 100px;
+  border-style: solid;
+  border-color: rgb(142, 142, 120);
+  font-size: 30px;
+  text-align: center;
+  border-radius: 25px;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div>
+    <img src="{% static 'uveh.png' %}" alt="" style="width:400px;height:300px;float: right;margin-left: 200px;margin-top: 100px;
+">
+  </div>
+  <div>
+    <form method="post">
+      {% csrf_token %}
+    <label for="nm" style="color: burlywood;font-size: 45px;">Art&coffe</label><br><br>
+    <label for="wlcm">Bienvenido</label><br><br>
+    <label for="fname">Usuario:</label><br>
+    <input type="text"  name="username" id="" placeholder="nombre de usuario" required><br>
+    <label for="lname">contraseña:</label><br>
+    <input type="text" id="" name="password" placeholder="contraseña" required><br><br>
+    <button type="submit">Iniciar sesion</button>
+</form> 
+  </div>  
+</div>
+
+
+</body>
+</html>
