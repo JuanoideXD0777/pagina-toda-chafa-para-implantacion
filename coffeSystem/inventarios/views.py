@@ -3,7 +3,7 @@ from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
 from django.template import loader
 from .models import clientes,productos
-from .forms import ProductoForm
+from .forms import ProductoForm, ClientesForm
 
 # Create your views here.
 def inicio(request):
@@ -25,9 +25,11 @@ def logout_rq(request):
 @login_required
 def home(request):
     prods = productos.objects.all()
+    clis = clientes.objects.all()
     template = loader.get_template('menu.html')
     context = {
-    'prods': prods
+    'prods': prods,
+    'clis': clis,
     }
     return render(request, 'menu.html', context)
 
@@ -47,6 +49,17 @@ def ediP(request, pk):
         
     return render(request, 'FinvED.html', {'form': form, 'producto': producto})
 
+def ediC(request, pk):
+    clis = get_object_or_404(clientes, pk=pk)
+    if request.method == 'POST':
+        form = ClientesForm(request.POST, instance=clis)
+        if form.is_valid():
+            form.save()
+            return redirect('home')
+    else:
+        form = ClientesForm(instance=clis)
+    return render(request, 'FcliED.html',{'form': form, 'clientes': clientes})
+
 def agP(request):
     if request.method == 'POST':
         # Pasamos request.POST y request.FILES (por si suben una imagen)
@@ -60,6 +73,20 @@ def agP(request):
         form = ProductoForm()
         
     return render(request, 'FinvUP.html', {'form': form})
+
+def agC(request):
+    if request.method == 'POST':
+        # Pasamos request.POST
+        form = ClientesForm(request.POST)
+        
+        if form.is_valid():
+            form.save() # ¡Aquí ocurre el INSERT automático en la base de datos!
+            return redirect('home') # Redirige de vuelta para ver la nueva tarjeta
+    else:
+        # Si entran por primera vez, mandamos el formulario limpio y vacío
+        form = ClientesForm()
+        
+    return render(request, 'FcliUP.html', {'form': form})
 
 def eliminar_producto_view(request, pk):
     # producto = get_object_or_404(productos, pk=pk)

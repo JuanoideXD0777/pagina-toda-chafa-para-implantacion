@@ -319,7 +319,7 @@ button{
     <a href="{% url 'agP' %}" class="btn-agregar" style="background:#2ecc71; color:white; text-decoration:none; padding:10px 15px; border-radius:6px; display:inline-block; font-weight:bold;">
         ➕ Agregar Producto
     </a>
-</div>
+    </div>
 
     <div class="productos-grid">
         {% for x in prods %}
@@ -370,6 +370,7 @@ button{
     <h2>📦 Pedidos Recientes</h2>
 
     <table>
+        
         <thead>
             <tr>
                 <th>ID</th>
@@ -400,17 +401,22 @@ button{
                 <th>Visitas</th>
                 <th>Último Pedido</th>
                 <th>Estado</th>
+                <th></th>
             </tr>
         </thead>
+        {% for y in clis %}
         <tbody>
-            <tr><td>Juan Pérez</td><td>12</td><td>Hoy</td><td>⭐ VIP</td></tr>
-            <tr><td>María López</td><td>8</td><td>Ayer</td><td>Activo</td></tr>
-            <tr><td>Carlos Ramírez</td><td>5</td><td>Hace 3 días</td><td>Activo</td></tr>
-            <tr><td>Lucía Torres</td><td>15</td><td>Hoy</td><td>⭐ VIP</td></tr>
-            <tr><td>Andrés Gómez</td><td>3</td><td>Hace 1 semana</td><td>Nuevo</td></tr>
-            <tr><td>Sofía Martínez</td><td>10</td><td>Hoy</td><td>⭐ VIP</td></tr>
+            <tr><td>{{ y.nombre }} {{ y.apellido }}</td><td>{{ y.visitas }}</td><td>{{ y.ultimo_pedido }}</td><td>{{ y.estado }}</td><td><a href="{% url 'ediC' pk=y.id %}" class="editar"> Editar cliente</a></td></tr>
         </tbody>
+        {% endfor %}
     </table>
+
+    <div class="acciones-superiores" style="margin-bottom: 20px;">
+    <a href="{% url 'agC' %}" class="btn-agregar" style="background:#2ecc71; color:white; text-decoration:none; padding:10px 15px; border-radius:6px; display:inline-block; font-weight:bold;">
+        ➕ Agregar nuevo cliente
+    </a>
+    </div>
+
 </div>
 
 <!-- REPORTES -->

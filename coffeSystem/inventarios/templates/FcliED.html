@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Editar {{ cliente.nombre }}</title>
+</head>
+<body>
+    <h1>Editar Cliente: #{{ cliente.id }}</h1>
+
+    <!-- El enctype es vital para que Django reciba la imagen -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Django renderiza automáticamente los inputs basados en tu modelo -->
+        {{ form.as_p }}
+        
+        <button type="submit">Guardar Cambios</button>
+        <a href="{% url 'home' %}">Cancelar</a>
+    </form>
+</body>
+</html>
