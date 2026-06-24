@@ -6,6 +6,7 @@ urlpatterns = [
     path('inicio/', views.inicio, name='inicio'),
     path("logout_rq/", views.logout_rq, name="logout_rq"),
     path('productos/editar/<int:pk>/', views.ediP, name='ediP'),
+    path('productos/agregar/', views.agP, name='agP'),
     # path('productos/eliminar/<int:pk>/', views.eliminar_producto_view, name='eliminar_producto')
 ]
 

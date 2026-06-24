@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Agregar Nuevo Producto</title>
+</head>
+<body>
+    <h1>Añadir un Producto al Catálogo</h1>
+
+    <!-- El enctype="multipart/form-data" es obligatorio para la subida de imágenes -->
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <!-- Renderiza los campos basados en tu modelo (Nombre, precio, stock, etc.) -->
+        {{ form.as_p }}
+        
+        <button type="submit" style="background:#2ecc71; color:white; border:none; padding:10px; border-radius:4px; cursor:pointer;">
+            Guardar Producto
+        </button>
+        <a href="{% url 'home' %}" style="margin-left: 10px;">Cancelar</a>
+    </form>
+</body>
+</html>

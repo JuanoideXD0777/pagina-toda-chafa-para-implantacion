@@ -315,7 +315,11 @@ button{
 <div id="productos" class="seccion">
     <h2>☕ Productos</h2>
 
-    <button onclick="agregarProducto()">➕ Agregar Producto</button>
+    <div class="acciones-superiores" style="margin-bottom: 20px;">
+    <a href="{% url 'agP' %}" class="btn-agregar" style="background:#2ecc71; color:white; text-decoration:none; padding:10px 15px; border-radius:6px; display:inline-block; font-weight:bold;">
+        ➕ Agregar Producto
+    </a>
+</div>
 
     <div class="productos-grid">
         {% for x in prods %}
@@ -342,13 +346,15 @@ button{
                 <a href="{% url 'ediP' pk=x.id %}" class="editar"> Editar Producto</a>
                 <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
                 <!--
+                {% comment %}
                     <form action="{% url 'eliminar_producto' pk=x.id %}" method="POST" style="flex: 1;">
                         {% csrf_token %}
                         <button type="submit" class="btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este producto?');" style="background:#e74c3c; color:white; border:none; padding:8px; width:100%; border-radius:6px; cursor:pointer;">
                             Eliminar
                         </button>
                     </form>
-        -->
+                    {% endcomment %}
+                    -->
             </div>
         </div>
         {% empty %}

@@ -47,9 +47,24 @@ def ediP(request, pk):
         
     return render(request, 'FinvED.html', {'form': form, 'producto': producto})
 
-#def eliminar_producto_view(request, pk):
+def agP(request):
+    if request.method == 'POST':
+        # Pasamos request.POST y request.FILES (por si suben una imagen)
+        form = ProductoForm(request.POST, request.FILES)
+        
+        if form.is_valid():
+            form.save() # ¡Aquí ocurre el INSERT automático en la base de datos!
+            return redirect('home') # Redirige de vuelta para ver la nueva tarjeta
+    else:
+        # Si entran por primera vez, mandamos el formulario limpio y vacío
+        form = ProductoForm()
+        
+    return render(request, 'FinvUP.html', {'form': form})
+
+def eliminar_producto_view(request, pk):
     # producto = get_object_or_404(productos, pk=pk)
     # if request.method == 'POST':
         # producto.delete() # <-- Esta es la línea que borra físicamente la fila en la BD
         # return redirect('home') # Redirige de vuelta al catálogo actualizado
     # return redirect('home')
+    pass
