@@ -6,6 +6,7 @@ class productos (models.Model):
     precio = models.DecimalField(max_digits=5,decimal_places=2)
     stock = models.BigIntegerField(default=0)
     categoria = models.CharField(max_length=255)
+    img_E = models.ImageField(upload_to="productos/", null=True, blank=True)
     
     def __str__(self):
         return f"{self.Nombre}"

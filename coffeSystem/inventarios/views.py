@@ -1,6 +1,9 @@
-from django.shortcuts import render, redirect
+from django.shortcuts import render, get_object_or_404, redirect
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth import authenticate, login, logout
+from django.template import loader
+from .models import clientes,productos
+from .forms import ProductoForm
 
 # Create your views here.
 def inicio(request):
@@ -21,4 +24,32 @@ def logout_rq(request):
 
 @login_required
 def home(request):
-    return render(request, 'menu.html')
+    prods = productos.objects.all()
+    template = loader.get_template('menu.html')
+    context = {
+    'prods': prods
+    }
+    return render(request, 'menu.html', context)
+
+def ediP(request, pk):
+    # Busca el producto por su ID (pk); si no existe, lanza un error 404
+    producto = get_object_or_404(productos, pk=pk)
+    
+    if request.method == 'POST':
+        # Pasamos request.FILES para poder recibir y guardar la imagen cargada
+        form = ProductoForm(request.POST, request.FILES, instance=producto)
+        if form.is_valid():
+            form.save() # Guarda los cambios y la imagen asociada a este ID
+            return redirect('home') # Redirige al menu con las tarjetas
+    else:
+        # Si el usuario solo entra a ver la página, precarga los datos actuales
+        form = ProductoForm(instance=producto)
+        
+    return render(request, 'FinvED.html', {'form': form, 'producto': producto})
+
+#def eliminar_producto_view(request, pk):
+    # producto = get_object_or_404(productos, pk=pk)
+    # if request.method == 'POST':
+        # producto.delete() # <-- Esta es la línea que borra físicamente la fila en la BD
+        # return redirect('home') # Redirige de vuelta al catálogo actualizado
+    # return redirect('home')

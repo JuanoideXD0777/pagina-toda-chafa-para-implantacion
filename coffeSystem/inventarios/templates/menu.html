@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 {% load static %}
+{% load AGcat %}
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -179,11 +180,28 @@ td{
 .editar{
     background:#3498db;
     color:white;
-    border:none;
-    padding:8px;
-    flex:1;
-    border-radius:6px;
-    cursor:pointer;
+    border: none;
+    padding: 8px;
+    flex: 1;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    
+    /* EFECTO EXTRA: Hace que la transición de colores sea suave y no un golpe seco */
+    transition: background 0.2s ease, transform 0.1s ease; 
+}
+
+/* 2. AL PASAR EL MOUSE (Hover): El color cambia para avisar al usuario que es interactivo */
+.editar:hover {
+    background: #2980b9; /* Un azul un poco más oscuro */
+}
+
+/* 3. AL HACER CLIC (Active): Da la sensación física de hundimiento o pulsación */
+.editar:active {
+    background: #1f618d; /* Azul aún más oscuro al presionar */
+    transform: scale(0.98); /* Reduce micrométricamente el tamaño para simular un "clic" */
 }
 
 .eliminar{
@@ -295,72 +313,48 @@ button{
 
 <!-- PRODUCTOS -->
 <div id="productos" class="seccion">
-
     <h2>☕ Productos</h2>
 
     <button onclick="agregarProducto()">➕ Agregar Producto</button>
 
     <div class="productos-grid">
+        {% for x in prods %}
 
-        <div class="producto-card">
-            <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c">
-            <h3>Cappuccino</h3>
-            <p>Categoría: Café</p>
-            <p>Precio: $4.50</p>
-            <p>Stock: 35</p>
+        <div class="producto-card" id="tarjeta-{{ x.id }}">
+            <div class="imagen-categoria">
+                {% if producto.imagen_especifica %}
+            <!-- Si el ID tiene una imagen propia subida por el usuario, muestra esa -->
+                    <img src="{{ x.img_E.url }}" alt="{{ x.Nombre }}">
+                {% else %}
+                <!-- Si no tiene, usa tu filtro por defecto basado en el texto de la categoría -->
+                    <img src="{% static x.categoria|imagen_categoria %}" alt="{{ x.categoria }}">
+                {% endif %}
+            </div>
+            <!-- Cada tarjeta sabe a qué ID pertenece -->
+            <span>#{{ x.id }}</span>
+
+            <h3>{{ x.Nombre }}</h3>
+            <p>Categoría: {{ x.categoria }}</p>
+            <p>Precio: ${{ x.precio }}</p>
+            <p>Stock: {{ x.stock }}</p>
             <span class="destacado">⭐ Destacado</span>
             <div class="acciones">
-                <button class="editar">Editar</button>
+                <a href="{% url 'ediP' pk=x.id %}" class="editar"> Editar Producto</a>
                 <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
+                <!--
+                    <form action="{% url 'eliminar_producto' pk=x.id %}" method="POST" style="flex: 1;">
+                        {% csrf_token %}
+                        <button type="submit" class="btn-eliminar" onclick="return confirm('¿Seguro que deseas eliminar este producto?');" style="background:#e74c3c; color:white; border:none; padding:8px; width:100%; border-radius:6px; cursor:pointer;">
+                            Eliminar
+                        </button>
+                    </form>
+        -->
             </div>
         </div>
-
-        <div class="producto-card">
-            <img src="https://images.unsplash.com/photo-1551024601-bec78aea704b">
-            <h3>Frappé</h3>
-            <p>Categoría: Bebida fría</p>
-            <p>Precio: $5.50</p>
-            <p>Stock: 18</p>
-            <span class="destacado">⭐ Popular</span>
-            <div class="acciones">
-                <button class="editar">Editar</button>
-                <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
-            </div>
-        </div>
-
-        <div class="producto-card">
-            <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93">
-            <h3>Espresso</h3>
-            <p>Categoría: Café</p>
-            <p>Precio: $3.00</p>
-            <p>Stock: 50</p>
-            <span class="destacado">⚡ Rápido</span>
-        </div>
-
-        <div class="producto-card">
-            <img src="https://images.unsplash.com/photo-1512568400610-62da28bc8a13">
-            <h3>Latte</h3>
-            <p>Categoría: Café</p>
-            <p>Precio: $4.80</p>
-            <p>Stock: 28</p>
-        </div>
-
-        <div class="producto-card">
-            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d">
-            <h3>Cheesecake</h3>
-            <p>Categoría: Postre</p>
-            <p>Precio: $5.00</p>
-            <p>Stock: 12</p>
-        </div>
-
-        <div class="producto-card">
-            <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625">
-            <h3>Croissant</h3>
-            <p>Categoría: Panadería</p>
-            <p>Precio: $2.50</p>
-            <p>Stock: 40</p>
-        </div>
-
+        {% empty %}
+            <!-- Esto se muestra solo si la base de datos está vacía -->
+            <p>No hay registros disponibles para mostrar.</p>
+        {% endfor %}
     </div>
 
 </div>
