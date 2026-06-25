@@ -1,23 +1,167 @@
 <!DOCTYPE html>
+{% load static %}
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <title>Agregar Nuevo Cliente</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agregar Nuevo Cliente - Art & Coffe</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset de estilos básicos */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      /* Mismo fondo degradado que el login */
+      background: linear-gradient(135deg, #f5f2eb 0%, #e8e1d5 100%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Tarjeta contenedora del formulario */
+    .form-container {
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      max-width: 500px;
+      width: 100%;
+      padding: 40px;
+    }
+
+    /* Encabezado limpio dentro de la tarjeta */
+    .form-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .form-header h1 {
+      color: #6f4e37; /* Tono café elegante */
+      font-size: 28px;
+      font-weight: 600;
+    }
+
+    .form-header p {
+      color: #8c8c8c;
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    /* Estilos para estructurar lo que renderiza {{ form.as_p }} */
+    .formulario p {
+      margin-bottom: 20px;
+    }
+
+    .formulario label {
+      display: block;
+      font-size: 14px;
+      color: #4a4a4a;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+
+    /* Aplica diseño a cualquier input, select o textarea que genere Django */
+    .formulario input,
+    .formulario select,
+    .formulario textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e1e1e1;
+      border-radius: 10px;
+      font-size: 15px;
+      color: #333;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    /* Estilo especial por si hay un input de tipo archivo (subida de imágenes) */
+    .formulario input[type="file"] {
+      padding: 8px;
+      font-size: 13px;
+      background-color: #faf8f5;
+    }
+
+    /* Efecto focus al hacer clic en cualquier campo */
+    .formulario input:focus,
+    .formulario select:focus,
+    .formulario textarea:focus {
+      border-color: #6f4e37;
+      box-shadow: 0 0 0 4px rgba(111, 78, 55, 0.15);
+    }
+
+    /* Botón de Guardar adaptado a la paleta café */
+    .btn-submit {
+      width: 100%;
+      background-color: #6f4e37;
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background-color 0.3s ease, transform 0.1s ease;
+    }
+
+    .btn-submit:hover {
+      background-color: #563c2a;
+    }
+
+    .btn-submit:active {
+      transform: scale(0.98);
+    }
+
+    /* Enlace de cancelar estilizado como botón secundario minimalista */
+    .btn-cancel {
+      display: block;
+      text-align: center;
+      color: #8c8c8c;
+      text-decoration: none;
+      font-size: 14px;
+      margin-top: 20px;
+      transition: color 0.3s ease;
+    }
+
+    .btn-cancel:hover {
+      color: #6f4e37;
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
-    <h1>Añadir un nuevo Cliente</h1>
 
-    <!-- El enctype="multipart/form-data" es obligatorio para la subida de imágenes -->
+<div class="form-container">
+  
+  <div class="form-header">
+    <h1>Añadir Cliente</h1>
+    <p>Registra la información del nuevo cliente en el sistema</p>
+  </div>
+
+  <div class="formulario">
     <form method="POST" enctype="multipart/form-data">
-        {% csrf_token %}
-        
-        <!-- Renderiza los campos basados en tu modelo (Nombre, precio, stock, etc.) -->
-        {{ form.as_p }}
-        
-        <button type="submit" style="background:#2ecc71; color:white; border:none; padding:10px; border-radius:4px; cursor:pointer;">
-            Guardar Cliente
-        </button>
-        <a href="{% url 'home' %}" style="margin-left: 10px;">Cancelar</a>
+      {% csrf_token %}
+      
+      {{ form.as_p }}
+      
+      <button type="submit" class="btn-submit">
+        Guardar Cliente
+      </button>
     </form>
+    
+    <a href="{% url 'home' %}" class="btn-cancel">Cancelar y regresar</a>
+  </div>
+
+</div>
+
 </body>
-</html>
