@@ -341,7 +341,6 @@ button{
             <p>Categoría: {{ x.categoria }}</p>
             <p>Precio: ${{ x.precio }}</p>
             <p>Stock: {{ x.stock }}</p>
-            <span class="destacado">⭐ Destacado</span>
             <div class="acciones">
                 <a href="{% url 'ediP' pk=x.id %}" class="editar"> Editar Producto</a>
                 <button class="eliminar" onclick="this.closest('.producto-card').remove()">Eliminar</button>
